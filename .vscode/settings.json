@@ -1,0 +1,16 @@
+{
+    "todo-tree.tree.showBadges": true,
+    "todo-tree.tree.scanMode": "workspace",
+
+    // 排除 demo 目录下的所有文件和子目录，防止它们被 Go 语言服务器 (gopls) 分析
+    "go.buildTags": "skipdemo", // 这个 tag 本身不常用，但可以作为一种标识
+    "go.testTags": "skipdemo",
+    "gopls": {
+        // 使用 directoryFilters 来过滤掉 demo 目录 ，避免被gopls语法分析
+        "directoryFilters": [
+            "-**/demo/**" // 负号 (-) 表示排除
+        ],
+    },
+
+
+}
