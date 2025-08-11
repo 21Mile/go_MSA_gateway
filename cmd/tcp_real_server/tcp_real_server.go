@@ -6,7 +6,7 @@ import (
 	"log"
 	"net"
 
-	"github.com/e421083458/gateway_demo/proxy/tcp_proxy"
+	"base/tcp_proxy"
 )
 
 var (

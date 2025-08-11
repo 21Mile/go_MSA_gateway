@@ -21,12 +21,13 @@ func NewLoadBalanceReverseProxy(c *gin.Context, lb load_balance.LoadBalance, tra
 	//请求协调者
 	director := func(req *http.Request) {
 		nextAddr, err := lb.Get(req.URL.String())
-		if err != nil {
-			panic("get next addr fail")
+		if err != nil || nextAddr == "" {
+			log.Println("get next addr fail: no available grpc server of current service")
 		}
 		target, err := url.Parse(nextAddr)
 		if err != nil {
-			panic(err) //panic将被中间件拦截，防止服务器宕机
+			log.Println(err) //panic将被中间件拦截，防止服务器宕机
+			return
 		}
 		targetQuery := target.RawQuery
 		req.URL.Scheme = target.Scheme

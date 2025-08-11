@@ -127,6 +127,7 @@ func (lbr *LoadBalancer) GetLoadBalancer(sd *ServiceDetail) (load_balance.LoadBa
 		// key 为ip，值为权重
 		ipConf[ipItem] = weightList[ipIndex] //提取ip信息()
 	}
+	// 先获取配置
 	mConf, err := load_balance.NewLoadBalanceCheckConf(
 		fmt.Sprintf("%s%s", schema, "%s"), //这里的format是两个字符串，其中第二个字符串就是"%s"
 		ipConf)

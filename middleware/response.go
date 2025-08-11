@@ -3,14 +3,15 @@ package middleware
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
+
 	"github.com/e421083458/golang_common/lib"
 	"github.com/gin-gonic/gin"
-	"strings"
 )
 
 type ResponseCode int
 
-//1000以下为通用码，1000以上为用户自定义码
+// 1000以下为通用码，1000以上为用户自定义码
 const (
 	SuccessCode ResponseCode = iota
 	UndefErrorCode
@@ -48,6 +49,8 @@ func ResponseError(c *gin.Context, code ResponseCode, err error) {
 	c.JSON(200, resp)
 	response, _ := json.Marshal(resp)
 	c.Set("response", string(response))
+	// 添加熔断器统计
+	recordCircuitBreakerStat(c, code, true)
 	c.AbortWithError(200, err)
 }
 
@@ -63,4 +66,6 @@ func ResponseSuccess(c *gin.Context, data interface{}) {
 	c.JSON(200, resp)
 	response, _ := json.Marshal(resp)
 	c.Set("response", string(response))
+	// *** 添加熔断器统计逻辑 ***
+	recordCircuitBreakerStat(c, SuccessCode, false)
 }

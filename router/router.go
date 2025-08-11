@@ -2,12 +2,15 @@ package router
 
 import (
 	"log"
+
 	"github.com/21Mile/go_MSA_gateway/controller"
 	"github.com/21Mile/go_MSA_gateway/docs"
 	"github.com/21Mile/go_MSA_gateway/middleware"
 
 	"github.com/e421083458/golang_common/lib"
-	"github.com/gin-gonic/contrib/sessions"
+	"github.com/gin-contrib/sessions"
+	"github.com/gin-contrib/sessions/redis"
+
 	"github.com/gin-gonic/gin"
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
@@ -67,7 +70,9 @@ func InitRouter(middlewares ...gin.HandlerFunc) *gin.Engine {
 	docs.SwaggerInfo.BasePath = lib.GetStringConf("base.swagger.base_path")
 	docs.SwaggerInfo.Schemes = []string{"http", "https"}
 
-	router := gin.Default()
+	router := gin.Default() //如果是Default，那么就会默认打印所有的sql查询结果
+
+	// router := gin.New()
 	router.Use(middlewares...)
 	router.GET("/ping", func(c *gin.Context) {
 		c.JSON(200, gin.H{
@@ -77,8 +82,11 @@ func InitRouter(middlewares ...gin.HandlerFunc) *gin.Engine {
 	// swagger的特殊url
 	router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 	// --- 用户代码 ---
+	store, err := redis.NewStore(10, "tcp", "localhost:6379", "", "redis_yYdar2", []byte("secret"))
+	if err != nil {
+		log.Fatalf("sessions.NewStore error: %v", err) // 使用更准确的错误描述
+	}
 
-	store, err := sessions.NewRedisStore(10, "tcp", "localhost:6379", "redis_yYdar2", []byte("secret"))
 	if err != nil {
 		log.Fatalf(" sessions.NewRedisStore error:%v", err)
 	}
@@ -118,7 +126,8 @@ func InitRouter(middlewares ...gin.HandlerFunc) *gin.Engine {
 	// dashboard ： 大盘管理
 	dashboardRouter := router.Group("/dashboard")
 	dashboardRouter.Use(sessions.Sessions("mysession", store), //保存session到redis
-		middleware.RecoveryMiddleware(), middleware.RequestLog(), middleware.SessionAuthMiddleware(), middleware.TranslationMiddleware()) //无需鉴权
+		middleware.RecoveryMiddleware(),                                        //middleware.RequestLog(),
+		middleware.SessionAuthMiddleware(), middleware.TranslationMiddleware()) //无需鉴权
 	{
 		controller.DashboardRegister(dashboardRouter)
 	}

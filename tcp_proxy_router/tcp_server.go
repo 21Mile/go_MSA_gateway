@@ -4,11 +4,12 @@ import (
 	"context"
 	"log"
 	"net"
+	"strconv"
+
 	"github.com/21Mile/go_MSA_gateway/dao"
 	"github.com/21Mile/go_MSA_gateway/services/reverse_proxy"
 	"github.com/21Mile/go_MSA_gateway/services/tcp_server"
 	"github.com/21Mile/go_MSA_gateway/tcp_proxy_middleware"
-	"strconv"
 )
 
 // 创建tcp服务器列表
@@ -25,12 +26,12 @@ func TcpServerRun() {
 	//TCP代理的核心点在于：没有gin框架了，直接使用context来实现代理，包括路由器、中间件等全部都是自己实现
 
 	serviceList := dao.ServiceManagerHandler.GetTcpServiceList()
-	for _, serviceItem := range serviceList {
+	for index, serviceItem := range serviceList {
 		tempItem := serviceItem
 		log.Printf(" [INFO] Tcp proxy run %v\n", tempItem.TcpRule.Port) //tcp只对port进行代理
 
 		go func(serviceInfo *dao.ServiceDetail) {
-			log.Printf(" [INFO]  Tcp proxy running in %v \n", serviceInfo.TcpRule.Port)
+			log.Printf(" [INFO]  Tcp proxy service:%v running in %v \n", index, serviceInfo.TcpRule.Port)
 			// ## 构建反向代理
 			lb, err := dao.LoadBalancerHandler.GetLoadBalancer(serviceInfo)
 			if err != nil {

@@ -11,7 +11,7 @@ import (
 	"github.com/21Mile/go_MSA_gateway/public"
 
 	"github.com/e421083458/golang_common/lib"
-	"github.com/gin-gonic/contrib/sessions"
+	"github.com/gin-contrib/sessions"
 	"github.com/gin-gonic/gin"
 )
 
@@ -100,9 +100,9 @@ func (adminLogin *AdminController) Change_pwd(c *gin.Context) {
 	// 查找 user信息
 	adminInfo := &dao.Admin{}
 	adminInfo, err = adminInfo.Find(c, tx, (&dao.Admin{
-		UserName: adminSessionInfo.UserName,
+		Id: adminSessionInfo.ID,
 	}))
-	if err != nil {
+	if err != nil || adminInfo.UserName != adminSessionInfo.UserName {
 		middleware.ResponseError(c, 2002, err)
 	}
 	// 生成新的加盐password

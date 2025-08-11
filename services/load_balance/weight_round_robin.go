@@ -2,7 +2,7 @@ package load_balance
 
 import (
 	"errors"
-	"fmt"
+	"log"
 	"strconv"
 	"strings"
 )
@@ -36,6 +36,7 @@ func (r *WeightRoundRobinBalance) Add(params ...string) error {
 	return nil
 }
 
+// 若不存在节点，则返回""
 func (r *WeightRoundRobinBalance) Next() string {
 	total := 0
 	var best *WeightNode
@@ -73,15 +74,15 @@ func (r *WeightRoundRobinBalance) SetConf(conf LoadBalanceConf) {
 }
 
 func (r *WeightRoundRobinBalance) Update() {
-	if conf, ok := r.conf.(*LoadBalanceZkConf); ok {
-		fmt.Println("WeightRoundRobinBalance get conf:", conf.GetConf())
-		r.rss = nil
-		for _, ip := range conf.GetConf() {
-			r.Add(strings.Split(ip, ",")...)
-		}
-	}
+	// if conf, ok := r.conf.(*LoadBalanceZkConf); ok {
+	// 	fmt.Println("WeightRoundRobinBalance get conf:", conf.GetConf())
+	// 	r.rss = nil
+	// 	for _, ip := range conf.GetConf() {
+	// 		r.Add(strings.Split(ip, ",")...)
+	// 	}
+	// }
 	if conf, ok := r.conf.(*LoadBalanceCheckConf); ok {
-		fmt.Println("WeightRoundRobinBalance get conf:", conf.GetConf())
+		log.Println("WeightRoundRobinBalance get conf:", conf.GetConf())
 		r.rss = nil
 		for _, ip := range conf.GetConf() {
 			r.Add(strings.Split(ip, ",")...)

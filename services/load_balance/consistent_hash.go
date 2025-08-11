@@ -98,14 +98,15 @@ func (c *ConsistentHashBanlance) SetConf(conf LoadBalanceConf) {
 }
 
 func (c *ConsistentHashBanlance) Update() {
-	if conf, ok := c.conf.(*LoadBalanceZkConf); ok {
-		fmt.Println("Update get conf:", conf.GetConf())
-		c.keys = nil
-		c.hashMap = nil
-		for _, ip := range conf.GetConf() {
-			c.Add(strings.Split(ip, ",")...)
-		}
-	}
+	// 由于没有使用zookeeper，所以不使用这一块代码了
+	// if conf, ok := c.conf.(*LoadBalanceZkConf); ok {
+	// 	fmt.Println("Update get conf:", conf.GetConf())
+	// 	c.keys = nil
+	// 	c.hashMap = nil
+	// 	for _, ip := range conf.GetConf() {
+	// 		c.Add(strings.Split(ip, ",")...)
+	// 	}
+	// }
 	if conf, ok := c.conf.(*LoadBalanceCheckConf); ok {
 		fmt.Println("Update get conf:", conf.GetConf())
 		c.keys = nil
@@ -115,4 +116,3 @@ func (c *ConsistentHashBanlance) Update() {
 		}
 	}
 }
-

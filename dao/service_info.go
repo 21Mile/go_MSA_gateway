@@ -3,8 +3,9 @@ package dao
 // 总的而言，控制层要全局地控制所需要的任何内容，起到承上启下的作用；而dao层仅处理对数据库的查询与写入
 // 为什么要这么分？一是为了复用查数据库的函数，二是为了清晰的将业务逻辑和抽象数据分开，因为这往往不是简单的一对一的关系
 import (
-	"github.com/21Mile/go_MSA_gateway/dto"
 	"time"
+
+	"github.com/21Mile/go_MSA_gateway/dto"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
@@ -104,40 +105,35 @@ func (t *ServiceInfo) ServiceDetail(c *gin.Context, tx *gorm.DB, search *Service
 func (t *ServiceInfo) PageList(c *gin.Context, tx *gorm.DB, param *dto.ServiceListInput) ([]ServiceInfo, int64, error) {
 	total := int64(0)
 	list := []ServiceInfo{}
-	// 注意这里是一页一页查询的，所以计算偏移量
-	offset := (param.PageNo - 1) * param.PageSize //从前往后的累计偏移量
-	query := tx.WithContext(c)                    //查询的入口
-	query = query.Table(t.TableName()).Where("is_delete=0")
-	if param.Info != "" { //如果要查询的内容不为空（如果为空则默认查找出所有的服务）
-		// query = query.Where("(service_name like %?% or service_desc like %?%)", param.Info)
-		query = query.Where("(service_name LIKE ? OR service_desc LIKE ?)", "%"+param.Info+"%", "%"+param.Info+"%")
+	offset := (param.PageNo - 1) * param.PageSize
 
+	// 1. 计数
+	countQuery := tx.WithContext(c).Table(t.TableName()).Where("is_delete=0")
+	if param.Info != "" {
+		countQuery = countQuery.Where("(service_name LIKE ? OR service_desc LIKE ?)", "%"+param.Info+"%", "%"+param.Info+"%")
 	}
-	// 添加排序规则，降序排序
-	if err := query.Limit(param.PageSize).Offset(offset).Order("id desc").Find(&list).Error; err != nil && err != gorm.ErrRecordNotFound {
+	if err := countQuery.Count(&total).Error; err != nil {
 		return nil, 0, err
 	}
 
-	query.Limit(param.PageSize).Offset(offset).Count(&total)
+	// 2. 分页查询
+	dataQuery := tx.WithContext(c).Table(t.TableName()).Where("is_delete=0")
+	if param.Info != "" {
+		dataQuery = dataQuery.Where("(service_name LIKE ? OR service_desc LIKE ?)", "%"+param.Info+"%", "%"+param.Info+"%")
+	}
+	if err := dataQuery.Order("id desc").Limit(param.PageSize).Offset(offset).Find(&list).Error; err != nil {
+		return nil, 0, err
+	}
 
 	return list, total, nil
 }
 
 // 分页查询方法+根据服务分组逻辑
 func (t *ServiceInfo) GroupByServiceType(c *gin.Context, tx *gorm.DB) ([]dto.DashServiceStatusItemOutput, int64, error) {
-	total := int64(0)
 	list := []dto.DashServiceStatusItemOutput{}
-
-	// 注意这里是一页一页查询的，所以计算偏移量
-	query := tx.WithContext(c) //查询的入口
-	query = query.Table(t.TableName()).Where("is_delete=0")
-
-	query = query.Select("load_type , count(*) as value").Group("load_type").Scan(&list)
-
-	// 添加排序规则，降序排序
-	if err := query.Error; err != nil {
+	query := tx.WithContext(c).Table(t.TableName()).Where("is_delete=0")
+	if err := query.Select("load_type, count(*) as value").Group("load_type").Scan(&list).Error; err != nil {
 		return nil, 0, err
 	}
-
-	return list, total, nil
+	return list, int64(len(list)), nil
 }

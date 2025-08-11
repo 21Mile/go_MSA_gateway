@@ -3,6 +3,7 @@ package public
 import (
 	"crypto/md5"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -45,4 +46,19 @@ func InStringSlice(slice []string, str string) bool {
 		}
 	}
 	return false
+}
+
+// base64 encode
+func StrToBase64(str string) string {
+	encoded := base64.URLEncoding.EncodeToString([]byte(str))
+	return encoded
+}
+
+// base64 decode
+func Base64ToStr(str string) (string, error) {
+	decoded, err := base64.URLEncoding.DecodeString(str)
+	if err != nil {
+		return "", err
+	}
+	return string(decoded), nil
 }

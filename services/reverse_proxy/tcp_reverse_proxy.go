@@ -5,9 +5,10 @@ import (
 	"io"
 	"log"
 	"net"
+	"time"
+
 	"github.com/21Mile/go_MSA_gateway/services/load_balance"
 	"github.com/21Mile/go_MSA_gateway/tcp_proxy_middleware"
-	"time"
 )
 
 // @brief 实现tcp的反向代理
@@ -15,8 +16,8 @@ import (
 func NewTcpLoadBalanceReverseProxy(c *tcp_proxy_middleware.TcpSliceRouterContext, lb load_balance.LoadBalance) *TcpReverseProxy {
 	return func() *TcpReverseProxy {
 		nextAddr, err := lb.Get("")
-		if err != nil {
-			log.Fatal("get next addr fail")
+		if err != nil || nextAddr == "" {
+			log.Println("get next addr fail: no available grpc server of current service")
 		}
 		return &TcpReverseProxy{
 			ctx:             c.Ctx,

@@ -49,7 +49,7 @@ func LoadBalanceFactorWithConf(lbType LbType, mConf LoadBalanceConf) LoadBalance
 		lb := &WeightRoundRobinBalance{}
 		lb.SetConf(mConf)
 		mConf.Attach(lb)
-		lb.Update()
+		lb.Update() //返回对象后，前自动更新一次
 		return lb
 	default:
 		lb := &RandomBalance{}

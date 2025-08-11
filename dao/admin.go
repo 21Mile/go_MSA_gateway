@@ -29,14 +29,14 @@ func (t *Admin) TableName() string {
 func (t *Admin) Find(c *gin.Context, tx *gorm.DB, search *Admin) (*Admin, error) {
 	out := &Admin{}
 	// 这里版本有更新,现在可以自动跟踪上下文
-	err := tx.WithContext(c).Where(search).Find(out).Error
+	err := tx.WithContext(c).Where(search).First(out).Error
 	if err != nil {
 		return nil, err //使用的是pkg包下的errors,可以打印堆栈信息
 	}
 	return out, nil
 }
 
-// 检查密码是否正确
+// 检查密码是否正确 : login不再使用ID，因为用户角度无需知道自增主键（ID）
 func (t *Admin) LoginCheck(c *gin.Context, tx *gorm.DB, params *dto.AdminLoginInput) (*Admin, error) {
 	adminInfo, err := t.Find(c, tx, (&Admin{
 		UserName: params.UserName,

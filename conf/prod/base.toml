@@ -1,0 +1,41 @@
+# This is base config
+
+[base]
+debug_mode = "release" #[debug,release]
+time_location = "Asia/Shanghai"
+
+[http]
+addr = ":8880" # 监听地址, default ":8700"
+read_timeout = 10 # 读取超时时长
+write_timeout = 10 # 写入超时时长
+max_header_bytes = 20 # 最大的header大小，二进制位长度
+allow_ip = [ # 白名单ip列表
+    "0.0.0.0",
+    "127.0.0.1",
+    "192.168.1.1",
+    "192.168.3.103"
+]
+
+[log]
+log_level = "trace" #日志打印最低级别
+
+[log.file_writer] #文件写入配置
+on = false                                                   #是否将日志写入文件（压测时建议关闭）
+log_path = "./logs/Go_MSA_gateway.inf.log"
+rotate_log_path = "./logs/Go_MSA_gateway.inf.log.%Y%M%D%H"
+wf_log_path = "./logs/Go_MSA_gateway.wf.log"
+rotate_wf_log_path = "./logs/Go_MSA_gateway.wf.log.%Y%M%D%H"
+[log.console_writer] #工作台输出
+on = true #日志输出到控制台的总开关
+color = false
+
+[swagger]
+title = "Go_MSA_gateway swagger API"
+desc = "This is a sample server celler server."
+host = "127.0.0.1:8880"
+base_path = ""
+
+[cluster]
+cluster_ip = "127.0.0.1"  #集群服务对外的配置，集群的ip地址
+cluster_port = "8891"     # gateway server 的端口
+cluster_ssl_port = "4433"

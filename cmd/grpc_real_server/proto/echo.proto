@@ -1,6 +1,6 @@
 // cmd :protoc -I . --go_out=plugins=grpc:proto ./echo.proto
 syntax="proto3";
-option go_package="grpc_real_server/proto";//go的导入设置，如何使用URL作为包名，那么中间的分隔符为';'
+option go_package=".;proto";//go的导入设置，如何使用URL作为包名，那么中间的分隔符为';'
 message EchoRequest{
     string message=1;
 }

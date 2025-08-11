@@ -1,0 +1,44 @@
+
+# 1.原始方式，直接镜像内打包编译 -> 速度非常慢，不推荐使用
+FROM golang
+WORKDIR /go/src/app
+COPY . .
+RUN export GO111MODULE=auto && export GOPROXY=https://goproxy.cn && go mod tidy
+RUN go build -o ./bin/go_gateway
+
+CMD ./bin/go_gateway -configPath=./conf/prod/ -endpoint=dashboard
+
+
+# 2.交叉编译方式
+# 直接运行docker_build.sh
+
+# 3.多阶段构建
+
+# 第一阶段：构建阶段
+# FROM golang:alpine AS builder
+# WORKDIR /app
+
+# # 设置环境变量
+# ENV GO111MODULE=on
+# ENV GOPROXY=https://goproxy.cn
+
+# # 复制 go.mod 和 go.sum 文件，单独执行 go mod download
+# COPY go.mod go.sum ./
+# RUN go mod download
+
+# # 复制其余源码文件并构建可执行文件
+# COPY . .
+# RUN go build -o ./bin/go_gateway
+
+# # 第二阶段：运行阶段
+# FROM alpine:latest
+# WORKDIR /app
+
+# # 复制构建好的可执行文件
+# COPY --from=builder /app/bin/go_gateway .
+
+# # 复制配置文件
+# COPY conf/ conf/
+
+# # 设置工作目录和默认命令
+# CMD ["./go_gateway", "-configPath=./conf/prod/", "-endpoint=dashboard"]

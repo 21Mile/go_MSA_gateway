@@ -9,12 +9,11 @@
 package proto
 
 import (
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
-
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -126,7 +125,7 @@ const file_echo_proto_rawDesc = "" +
 	"\tUnaryEcho\x12\f.EchoRequest\x1a\r.EchoResponse\"\x00\x127\n" +
 	"\x14ServiceStreamingEcho\x12\f.EchoRequest\x1a\r.EchoResponse\"\x000\x01\x126\n" +
 	"\x13ClientStreamingEcho\x12\f.EchoRequest\x1a\r.EchoResponse\"\x00(\x01\x12?\n" +
-	"\x1aBidirectionalStreamingEcho\x12\f.EchoRequest\x1a\r.EchoResponse\"\x00(\x010\x01B\x18Z\x16grpc_real_server/protob\x06proto3"
+	"\x1aBidirectionalStreamingEcho\x12\f.EchoRequest\x1a\r.EchoResponse\"\x00(\x010\x01B\tZ\a.;protob\x06proto3"
 
 var (
 	file_echo_proto_rawDescOnce sync.Once

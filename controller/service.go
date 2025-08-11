@@ -3,12 +3,13 @@ package controller
 import (
 	"errors"
 	"fmt"
+	"strings"
+	"time"
+
 	"github.com/21Mile/go_MSA_gateway/dao"
 	"github.com/21Mile/go_MSA_gateway/dto"
 	"github.com/21Mile/go_MSA_gateway/middleware"
 	"github.com/21Mile/go_MSA_gateway/public"
-	"strings"
-	"time"
 
 	"github.com/e421083458/golang_common/lib"
 	"github.com/gin-gonic/gin"
@@ -206,6 +207,7 @@ func (service *ServiceController) ServiceAddHTTP(c *gin.Context) {
 
 	// step 1 : 查询服务名称是否被占用
 	serviceInfo := &dao.ServiceInfo{
+
 		ServiceName: params.ServiceName,
 		LoadType:    0,
 	}
@@ -431,7 +433,7 @@ func (service *ServiceController) ServiceUpdateHTTP(c *gin.Context) {
 // @Success 200 {object} middleware.Response{data=dao.ServiceDetail} "success" //返回dao的detail
 // @Router /service/service_detail [get]
 func (service *ServiceController) ServiceDetail(c *gin.Context) {
-
+	// 复用DeleteInput
 	params := &dto.ServiceDeleteInput{} //输出是字符串
 
 	// 参数绑定：将POST请求的数据，绑定到结构体的成员当中

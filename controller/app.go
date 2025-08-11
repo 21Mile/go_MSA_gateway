@@ -126,7 +126,7 @@ func (a *APPController) AppDetail(c *gin.Context) {
 	detail := &dao.App{ID: params.ID}
 	//这里还有App_ID的信息
 	detail, err = detail.Find(c, tx, detail) // 查询数据
-	if err != nil {
+	if err != nil || params.AppID != detail.AppID {
 		middleware.ResponseError(c, 2002, err)
 		return
 	}
@@ -338,7 +338,7 @@ func (a *APPController) AppStatus(c *gin.Context) {
 		ID: params.ID,
 	}
 	appInfo, err = appInfo.Find(c, tx, appInfo)
-	if err != nil {
+	if err != nil || params.AppID != appInfo.AppID {
 		middleware.ResponseError(c, 2002, err)
 		return
 	}

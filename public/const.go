@@ -32,3 +32,17 @@ var (
 		LoadTypeGRPC: "GRPC",
 	}
 )
+
+// 熔断器配置
+const (
+	Timeout                = 1000 // 超时时间 1秒
+	MaxConcurrentRequests  = 100  // 最大并发请求数
+	RequestVolumeThreshold = 20   // 熔断器是否打开的最小请求数
+	SleepWindow            = 5000 // 熔断器打开到半开状态的等待时间 5秒
+	ErrorPercentThreshold  = 50   // 错误率阈值 50%
+)
+
+// Time
+const (
+	TimeLayout = "2006-01-02 15:04:05.999999999 -0700 MST m=+0.000000000"
+)

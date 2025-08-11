@@ -10,7 +10,7 @@ import (
 	"github.com/21Mile/go_MSA_gateway/public"
 
 	"github.com/e421083458/golang_common/lib"
-	"github.com/gin-gonic/contrib/sessions"
+	"github.com/gin-contrib/sessions"
 	"github.com/gin-gonic/gin"
 )
 

@@ -25,7 +25,7 @@ func HTTPJwtFlowLimitMiddleware() gin.HandlerFunc {
 		// 写入中间件的业务逻辑
 		if appInfo.Qps > 0 {
 
-			appLimiterKey := public.FlowAppPrefix + appInfo.AppID + "&&" + c.ClientIP() //添加租户的信息
+			appLimiterKey := public.FlowAppPrefix + appInfo.AppID //+ "&&" + c.ClientIP() //添加租户的信息
 			// appLimiterKey := public.FlowAppPrefix + appInfo.AppID //添加租户的信息(如果添加客户端ip，则会在测试时遇到问题)
 			appLimiter, err := public.FlowLimitHandler.GetLimiter(appLimiterKey, float64(appInfo.Qps))
 			if err != nil {

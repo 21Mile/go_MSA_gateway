@@ -5,25 +5,29 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "gateway server",
+            "name": "server",
             "type": "go",
             "request": "launch",
             "mode": "auto",
             "program": "${workspaceFolder}/main.go",
             "console": "integratedTerminal",
             "args": [
+                "-configPath",
+                "./conf/dev/",//注意这里最后一个反斜杠不能丢
                 "-endpoint",
                 "server"
             ]
         },
         {
-            "name": "gateway dashboard",
+            "name": "dashboard",
             "type": "go",
             "request": "launch",
             "mode": "auto",
             "program": "${workspaceFolder}/main.go",
             "console": "integratedTerminal",
             "args": [
+                "-configPath",
+                "./conf/dev/",
                 "-endpoint",
                 "dashboard"
             ]

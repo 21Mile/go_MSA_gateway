@@ -10,7 +10,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/e421083458/gateway_demo/proxy/zookeeper"
+	"base/zookeeper"
 )
 
 func main() {

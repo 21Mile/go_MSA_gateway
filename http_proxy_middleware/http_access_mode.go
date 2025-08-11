@@ -2,6 +2,8 @@ package http_proxy_middleware
 
 import (
 	"log"
+	"time"
+
 	"github.com/21Mile/go_MSA_gateway/dao"
 	"github.com/21Mile/go_MSA_gateway/middleware"
 	"github.com/21Mile/go_MSA_gateway/public"
@@ -24,6 +26,7 @@ func HTTPAccessModeMiddleware() gin.HandlerFunc {
 		}
 		log.Println("matched service :", public.Obj2Json(service))
 		c.Set("service", service) //便于下游中间件取得服务信息
+		c.Set("request_start_time", time.Now().String())
 		c.Next()
 	}
 }
