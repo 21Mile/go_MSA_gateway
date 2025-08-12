@@ -1,12 +1,22 @@
+FROM alpine:3.20
+RUN apk --no-cache add ca-certificates tzdata
+WORKDIR /app
+COPY ./bin/go_gateway /app/go_gateway
+COPY ./conf/prod/ /app/conf/prod/
+EXPOSE 8080
+ENTRYPOINT ["/app/go_gateway"]
+CMD ["-configPath=/app/conf/prod/", "-endpoint=dashboard"]
 
 # 1.原始方式，直接镜像内打包编译 -> 速度非常慢，不推荐使用
-FROM golang
-WORKDIR /go/src/app
-COPY . .
-RUN export GO111MODULE=auto && export GOPROXY=https://goproxy.cn && go mod tidy
-RUN go build -o ./bin/go_gateway
+# FROM golang
+# WORKDIR /go/src/app
+# COPY . .
+# RUN export GO111MODULE=auto && export GOPROXY=https://goproxy.cn && go mod tidy
+# RUN go build -o ./bin/go_gateway
 
-CMD ./bin/go_gateway -configPath=./conf/prod/ -endpoint=dashboard
+# # CMD ./bin/go_gateway -configPath=./conf/prod/ -endpoint=dashboard
+# CMD ["./bin/go_gateway", "-configPath=./conf/prod/", "-endpoint=dashboard"]
+
 
 
 # 2.交叉编译方式

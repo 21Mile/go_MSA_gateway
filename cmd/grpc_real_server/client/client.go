@@ -2,10 +2,17 @@
 package main
 
 import (
+	"bytes"
 	"context"
+	"encoding/base64"
+	"encoding/json"
+	"errors"
 	"flag"
+	"fmt"
 	"io"
 	"log"
+	"net/http"
+	"net/url"
 	"sync"
 	"time"
 
@@ -16,21 +23,27 @@ import (
 	"google.golang.org/grpc/metadata"
 )
 
-var addr = flag.String("addr", "localhost:8221", "the address to connect to")
+var addr = flag.String("addr", "localhost:8221", "the address to connect to grpc server")
+var oauthAddr = flag.String("httpAddr", "http://localhost:8891", "the address to oauth server(dashboard)")
 
 const (
 	timestampFormat = time.StampNano // "Jan _2 15:04:05.000"
 	streamingCount  = 10
 	// 这里的Token不是租户的密钥，要通过api获取一个有过期时间的token，放在这里才可以
-	AccessToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTQ3NTI0NDgsImlzcyI6ImxpbmRlbl90ZXN0Ml84MiJ9.xP1RG-FmLfnKBnVRMBj1t7P_WuIVpvHd918xxwB2NUI"
+	userName = "linden_test2_82"
+	secret   = "0542c30da5a29b5c536d7f6eaecf4eea" //这是加盐的密码，传输到后端还需要经过basic64加密
+	// AccessToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTQ3NTI0NDgsImlzcyI6ImxpbmRlbl90ZXN0Ml84MiJ9.xP1RG-FmLfnKBnVRMBj1t7P_WuIVpvHd918xxwB2NUI"
 )
+
+var accessToken string = ""
+var secretBasic64 string = ""
 
 func unaryCallWithMetadata(c pb.EchoClient, message string) {
 	log.Printf("--- unary ---\n")
 
 	// Create metadata and context.
 	md := metadata.Pairs("timestamp", time.Now().Format(timestampFormat))
-	md.Append("authorization", "Bearer "+AccessToken)
+	md.Append("authorization", "Bearer "+accessToken)
 
 	ctx := metadata.NewOutgoingContext(context.Background(), md)
 	r, err := c.UnaryEcho(ctx, &pb.EchoRequest{Message: message})
@@ -44,7 +57,7 @@ func serverStreamingWithMetadata(c pb.EchoClient, message string) {
 	log.Printf("--- server streaming ---\n")
 	// 1.构造元数据（HTTP Header）
 	md := metadata.Pairs("timestamp", time.Now().Format(timestampFormat))
-	md.Append("authorization", "Bearer "+AccessToken) //设置一个header头
+	md.Append("authorization", "Bearer "+accessToken) //设置一个header头
 	// 2.创建带元数据的上下文:创建一个grpc的context
 	ctx := metadata.NewOutgoingContext(context.Background(), md)
 	// 3.​​发起流式调用:传入的结构体仍然是echoRequest
@@ -74,7 +87,7 @@ func serverStreamingWithMetadata(c pb.EchoClient, message string) {
 func clientStreamWithMetadata(c pb.EchoClient, message string) {
 	log.Printf("--- client streaming ---\n")
 	md := metadata.Pairs("timestamp", time.Now().Format(timestampFormat))
-	md.Append("authorization", "Bearer "+AccessToken)
+	md.Append("authorization", "Bearer "+accessToken)
 	ctx := metadata.NewOutgoingContext(context.Background(), md)
 	stream, err := c.ClientStreamingEcho(ctx)
 	if err != nil {
@@ -100,7 +113,7 @@ func clientStreamWithMetadata(c pb.EchoClient, message string) {
 func bidirectionalWithMetadata(c pb.EchoClient, message string) {
 	log.Printf("--- bidirectional ---\n")
 	md := metadata.Pairs("timestamp", time.Now().Format(timestampFormat))
-	md.Append("authorization", "Bearer "+AccessToken)
+	md.Append("authorization", "Bearer "+accessToken)
 	ctx := metadata.NewOutgoingContext(context.Background(), md)
 	stream, err := c.BidirectionalStreamingEcho(ctx) //设置上下文，得到stream
 	if err != nil {
@@ -137,8 +150,49 @@ func bidirectionalWithMetadata(c pb.EchoClient, message string) {
 
 const message = "this is examples/metadata (client send) "
 
+type Response struct {
+	Errno int `json:"errno"`
+	Data  struct {
+		AccessToken string `json:"access_token"`
+	} `json:"data"`
+}
+
+func getAccessToken(addr string) (string, error) {
+
+	// 1. 定义请求URL
+
+	data := url.Values{}
+	data.Set("grant_type", "client_credentials")
+	data.Set("scope", "read_write")
+
+	req, _ := http.NewRequest("POST", addr+"/oauth/tokens", bytes.NewBufferString(data.Encode()))
+	req.Header.Set("Authorization", "Basic "+secretBasic64)
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	token := ""
+	resp, _ := http.DefaultClient.Do(req)
+	if resp != nil {
+		defer resp.Body.Close()
+		var r Response
+		json.NewDecoder(resp.Body).Decode(&r)
+		if r.Errno == 0 {
+			token = (r.Data.AccessToken)
+		} else {
+			return token, errors.New("无法获取Token")
+		}
+	}
+	return token, nil
+
+}
+
 func main() {
 	flag.Parse()
+	TokenErr := errors.New("")
+	secretBasic64 = base64.StdEncoding.EncodeToString([]byte(userName + ":" + secret))
+	accessToken, TokenErr = getAccessToken(*oauthAddr)
+	if TokenErr != nil && TokenErr.Error() != "" {
+		panic(TokenErr.Error() + ";无法获取Token，客户端无法运行")
+	}
+	fmt.Println("获取Token成功:", accessToken)
 	wg := sync.WaitGroup{}
 	conNum := 1 //并发量
 	for i := 0; i < conNum; i++ {

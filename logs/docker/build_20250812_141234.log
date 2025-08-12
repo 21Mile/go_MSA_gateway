@@ -1,0 +1,132 @@
+=== 开始构建流程 2025年 08月 12日 星期二 14:12:34 CST ===
+执行 go mod tidy...
+预下载 Go 模块（加速本地编译）...
+编译 Linux/amd64 静态二进制...
+Go build cache:
+GOMODCACHE=/home/cyan/go/pkg/mod
+GOCACHE=默认（由 Go 自动管理）
+开始并行构建 Docker 镜像...
+等待 Docker 镜像构建完成...
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from dockerfile-dashboard
+#1 transferring dockerfile: 40B 0.0s
+#1 transferring dockerfile: 1.45kB 0.0s done
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from dockerfile-server
+#1 transferring dockerfile: 1.71kB done
+#1 DONE 0.3s
+#1 DONE 0.5s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.20
+
+#2 [internal] load metadata for docker.io/library/alpine:3.20
+#2 DONE 4.1s
+#2 DONE 3.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.3s
+
+#4 [1/5] FROM docker.io/library/alpine:3.20@sha256:b3119ef930faabb6b7b976780c0c7a9c1aa24d0c75e9179ac10e6bc9ac080d0d
+#4 resolve docker.io/library/alpine:3.20@sha256:b3119ef930faabb6b7b976780c0c7a9c1aa24d0c75e9179ac10e6bc9ac080d0d
+
+#4 [internal] load build context
+#4 resolve docker.io/library/alpine:3.20@sha256:b3119ef930faabb6b7b976780c0c7a9c1aa24d0c75e9179ac10e6bc9ac080d0d 0.6s done
+#4 sha256:b3119ef930faabb6b7b976780c0c7a9c1aa24d0c75e9179ac10e6bc9ac080d0d 9.22kB / 9.22kB done
+#4 sha256:f25ebd2af60b9de8e26e5100fe6f493beb81bff010f27e84f223ad19886a78f0 1.02kB / 1.02kB done
+#4 sha256:411bc66a7adb849165d4e733707efe59d6b5edf8b4d96506cb6a1e31ba270199 581B / 581B done
+#4 transferring context: 35.62MB 1.4s done
+#4 DONE 2.7s
+
+#5 [1/5] FROM docker.io/library/alpine:3.20@sha256:b3119ef930faabb6b7b976780c0c7a9c1aa24d0c75e9179ac10e6bc9ac080d0d
+#5 resolve docker.io/library/alpine:3.20@sha256:b3119ef930faabb6b7b976780c0c7a9c1aa24d0c75e9179ac10e6bc9ac080d0d 0.6s done
+#5 sha256:b3119ef930faabb6b7b976780c0c7a9c1aa24d0c75e9179ac10e6bc9ac080d0d 9.22kB / 9.22kB done
+#5 sha256:f25ebd2af60b9de8e26e5100fe6f493beb81bff010f27e84f223ad19886a78f0 1.02kB / 1.02kB done
+#5 sha256:411bc66a7adb849165d4e733707efe59d6b5edf8b4d96506cb6a1e31ba270199 581B / 581B done
+#4 sha256:01d036902a3ca86e8793073c8094cba44d83a38953a489ac0641f3de017fe2d2 0B / 3.62MB 1.2s
+#5 sha256:01d036902a3ca86e8793073c8094cba44d83a38953a489ac0641f3de017fe2d2 0B / 3.62MB 1.3s
+#4 ...
+
+#5 [internal] load build context
+#5 transferring context: 35.62MB 1.2s done
+#5 DONE 2.9s
+
+#4 [1/5] FROM docker.io/library/alpine:3.20@sha256:b3119ef930faabb6b7b976780c0c7a9c1aa24d0c75e9179ac10e6bc9ac080d0d
+#5 sha256:01d036902a3ca86e8793073c8094cba44d83a38953a489ac0641f3de017fe2d2 1.05MB / 3.62MB 2.5s
+#4 sha256:01d036902a3ca86e8793073c8094cba44d83a38953a489ac0641f3de017fe2d2 1.05MB / 3.62MB 2.5s
+#4 sha256:01d036902a3ca86e8793073c8094cba44d83a38953a489ac0641f3de017fe2d2 2.10MB / 3.62MB 2.6s
+#5 sha256:01d036902a3ca86e8793073c8094cba44d83a38953a489ac0641f3de017fe2d2 2.10MB / 3.62MB 2.6s
+#4 sha256:01d036902a3ca86e8793073c8094cba44d83a38953a489ac0641f3de017fe2d2 3.15MB / 3.62MB 2.7s
+#5 sha256:01d036902a3ca86e8793073c8094cba44d83a38953a489ac0641f3de017fe2d2 3.15MB / 3.62MB 2.7s
+#4 sha256:01d036902a3ca86e8793073c8094cba44d83a38953a489ac0641f3de017fe2d2 3.62MB / 3.62MB 2.9s done
+#5 sha256:01d036902a3ca86e8793073c8094cba44d83a38953a489ac0641f3de017fe2d2 3.62MB / 3.62MB 2.9s done
+#4 extracting sha256:01d036902a3ca86e8793073c8094cba44d83a38953a489ac0641f3de017fe2d2 0.1s
+#5 extracting sha256:01d036902a3ca86e8793073c8094cba44d83a38953a489ac0641f3de017fe2d2 0.1s
+#5 extracting sha256:01d036902a3ca86e8793073c8094cba44d83a38953a489ac0641f3de017fe2d2 0.1s done
+#4 extracting sha256:01d036902a3ca86e8793073c8094cba44d83a38953a489ac0641f3de017fe2d2 0.1s done
+#4 DONE 5.7s
+#5 DONE 5.7s
+
+#6 [2/5] RUN apk --no-cache add ca-certificates tzdata
+
+#6 [2/5] RUN apk --no-cache add ca-certificates tzdata
+#6 1.193 fetch https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/APKINDEX.tar.gz#6 1.193 fetch https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/APKINDEX.tar.gz
+
+#6 1.792 fetch https://dl-cdn.alpinelinux.org/alpine/v3.20/community/x86_64/APKINDEX.tar.gz#6 1.792 fetch https://dl-cdn.alpinelinux.org/alpine/v3.20/community/x86_64/APKINDEX.tar.gz
+
+#6 2.180 (1/2) Installing ca-certificates (20250619-r0)#6 2.180 (1/2) Installing ca-certificates (20250619-r0)
+
+#6 2.263 (2/2) Installing tzdata (2025b-r0)#6 2.263 (2/2) Installing tzdata (2025b-r0)
+#6 2.368 Executing busybox-1.36.1-r29.trigger
+
+#6 2.368 Executing busybox-1.36.1-r29.trigger
+#6 2.371 Executing ca-certificates-20250619-r0.trigger#6 2.371 Executing ca-certificates-20250619-r0.trigger
+
+#6 2.400 OK: 10 MiB in 16 packages
+#6 2.400 OK: 10 MiB in 16 packages
+#6 DONE 7.1s
+#6 DONE 7.1s
+
+#7 [3/5] WORKDIR /app
+
+#7 [3/5] WORKDIR /app
+#7 DONE 1.5s
+#7 DONE 1.5s
+
+
+#8 [4/5] COPY ./bin/go_gateway /app/go_gateway
+#8 [4/5] COPY ./bin/go_gateway /app/go_gateway
+#8 DONE 2.0s
+#8 DONE 2.0s
+
+#9 [5/5] COPY ./conf/prod/ /app/conf/prod/
+
+#9 [5/5] COPY ./conf/prod/ /app/conf/prod/
+#9 DONE 1.6s
+#9 DONE 1.6s
+
+#10 exporting to image
+#10 exporting layers
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 1.6s done
+#10 exporting layers 1.5s done
+#10 writing image sha256:ff0115915cf7a1d6d2dd11c1b2c7f60415989c3d39bc8dd4d5d6d42fd7d18965 0.1s done
+#10 naming to docker.io/library/go-gateway-dashboard
+#10 writing image sha256:7c98a277e82f97810abaa38525494d16530c95b30d7925d8607b1fe2c32ed9c1 0.1s done
+#10 naming to docker.io/library/go-gateway-server 0.1s done
+#10 naming to docker.io/library/go-gateway-dashboard 0.2s done
+#10 DONE 2.2s
+#10 DONE 2.2s
+=== 构建完成 2025年 08月 12日 星期二 14:13:35 CST ===
+生成的镜像:
+go-gateway-server          latest               7c98a277e82f   5 seconds ago   44.4MB
+go-gateway-dashboard       latest               ff0115915cf7   5 seconds ago   44.4MB
+提示: 可使用 'docker system prune' 清理未使用的镜像、构建缓存

@@ -3,7 +3,6 @@ package controller
 import (
 	"encoding/base64"
 	"errors"
-	"log"
 	"strings"
 	"time"
 
@@ -56,7 +55,7 @@ func (Tokens *OAuthController) Tokens(c *gin.Context) {
 		middleware.ResponseError(c, 2002, errors.New("用户名或密码格式错误(basic64解码失败)")) //这里的error code是我们自定义的状态码，不是http状态码
 		return
 	}
-	log.Println(string(appSecret))
+	// log.Println(string(appSecret))
 	// 取出APPID
 	appSecret_split := strings.Split(string(appSecret), ":")
 	if len(appSecret_split) != 2 {
